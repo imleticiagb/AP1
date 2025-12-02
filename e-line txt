@@ -1,25 +1,25 @@
 Algoritmo "E-LINE"
 //NOME DO PROGRAMA: 		E-LINE
-//OBJETIVO DO C”DIGO: Criar fila, "Visualizar fila" - supondo que tenha alguÈm na fila;
+//OBJETIVO DO C√ìDIGO: Criar fila, "Visualizar fila" - supondo que tenha algu√©m na fila;
 
-//DISCIPLINA: 				Algoritimos e ProgramaÁ„o I
+//DISCIPLINA: 				Algoritimos e Programa√ß√£o I
 //DOCENTE: 					Ana Paula Freitas Vilela Boaventura
-//GRUPO: 					   Leticia, F·bio e Allison
+//GRUPO: 					   Leticia, F√°bio e Allison
 Var
-   // SeÁ„o de DeclaraÁıes das vari·veis
-   fila: vetor [1..2] de caractere //prÈ requisito do trabalho: vetores
+   // Se√ß√£o de Declara√ß√µes das vari√°veis
+   fila: vetor [1..2] de caractere //pr√© requisito do trabalho: vetores
    matricula: vetor [1..2] de inteiro
-   caj: inteiro //vari·vel de controle de menu
-   escolhe: inteiro //escolhe a opÁ„o do menu
-   systemPause: inteiro // Cria uma pausa igual ao system("pause"), que faz com que o limpatela e o retorno ao loop sÛ ocorram ao pressioanar alguma tecla
+   caj: inteiro //vari√°vel de controle de menu
+   escolhe: inteiro //escolhe a op√ß√£o do menu
+   systemPause: inteiro // Cria uma pausa igual ao system("pause"), que faz com que o limpatela e o retorno ao loop s√≥ ocorram ao pressioanar alguma tecla
    quant: inteiro //contador de alunos
-   menu2: inteiro //vari·vel do sub menu
+   menu2: inteiro //vari√°vel do sub menu
    jatobamanha, jatobatarde, jatobanoite: vetor[1..4] de caractere
    riachuelomanha, riachuelotarde, riachuelonoite: vetor[1..4] de caractere
 
 Inicio
-   // SeÁ„o de Comandos, procedimento, funÁıes, operadores, etc...
-   // PseudocÛdigo dedicado a entrar na fila e ver se ela j· foi preenchida, assumindo que haja uma existente.
+   // Se√ß√£o de Comandos, procedimento, fun√ß√µes, operadores, etc...
+   // Pseudoc√≥digo dedicado a entrar na fila e ver se ela j√° foi preenchida, assumindo que haja uma existente.
    caj <- 1 // inicia o loop do menu
    quant <- 0
    enquanto caj = 1 faca // CONTROLE DO MENU
@@ -46,10 +46,10 @@ Inicio
          escreval ("                 +--------------------------------------------------------------------+")
          escreval ("                 |                           MENU PRINCIPAL                           |")
          escreval ("                 |                         1 - ENTRAR NA FILA                         |")
-         escreval ("                 |                         2 - SITUA«√O DA FILA                       |")
-         escreval ("                 |                         3 - HOR¡RIOS DE ‘NIBUS                     |")
+         escreval ("                 |                         2 - SITUA√á√ÉO DA FILA                       |")
+         escreval ("                 |                         3 - HOR√ÅRIOS DE √îNIBUS                     |")
          escreval ("                 |                                                                    |")
-         escreval ("                 |                        O que vocÍ deseja fazer?                    |")
+         escreval ("                 |                        O que voc√™ deseja fazer?                    |")
          escreval ("                 +--------------------------------------------------------------------+")
          escreval
          escreva ("                               ")
@@ -65,33 +65,33 @@ Inicio
             se escolhe=1 entao //escolheu a opcao 1 do menu, entrar na fila
                escreva ("                               ")
                leia (fila[1])
-               escreval("                               Quase l·!")
+               escreval("                               Quase l√°!")
                escreva ("                               ")
                leia (fila[2])
-               escrevaL ("                               Digite sua matrÌcula. ")
-               escreval ("                               N„o se esqueÁa de que a matrÌcula È constituÌda somente por n˙meros!")
+               escrevaL ("                               Digite sua matr√≠cula. ")
+               escreval ("                               N√£o se esque√ßa de que a matr√≠cula √© constitu√≠da somente por n√∫meros!")
                escreva ("                               ")
                leia (matricula[1])
-               se (matricula[1]>= 100000000) e (matricula[1] <1000000000) entao //controla o numero de digitos do n˙mero de matrÌcula dos alunos. O maior n˙mero com 9 dÌgitos e o menor com 7, precisa estar entre os dois
-                  escreval ("                    ","           ParabÈns aluno (a) ", fila[1], " do curso de ", fila[2]," e matrÌcula ", matricula[1], "!","         ")
-                  escreval ("                               Seu lugar na fila est· garantido! Pressione enter para voltar ao menu.   ")
+               se (matricula[1]>= 100000000) e (matricula[1] <1000000000) entao //controla o numero de digitos do n√∫mero de matr√≠cula dos alunos. O maior n√∫mero com 9 d√≠gitos e o menor com 7, precisa estar entre os dois
+                  escreval ("                    ","           Parab√©ns aluno (a) ", fila[1], " do curso de ", fila[2]," e matr√≠cula ", matricula[1], "!","         ")
+                  escreval ("                               Seu lugar na fila est√° garantido! Pressione enter para voltar ao menu.   ")
                   escreval
                   escreval
-                  escreval ("                                      Agradecemos pela preferÍncia!")
-                  quant <- quant + 1 //contador de alunos para respeitar a capacidade do veÌculo
+                  escreval ("                                      Agradecemos pela prefer√™ncia!")
+                  quant <- quant + 1 //contador de alunos para respeitar a capacidade do ve√≠culo
                senao
-                  escreval ("                               MatrÌcula inv·lida. Tentativas restantes = 1")
+                  escreval ("                               Matr√≠cula inv√°lida. Tentativas restantes = 1")
                   escreva ("                               ")
                   leia (matricula[2])
                   se (matricula[2]>= 100000000) e (matricula[2] <1000000000) entao
-                     escreval ("                    ","           ParabÈns aluno (a) ", fila[1], " do curso de ", fila[2]," e matrÌcula ", matricula[2], "! ")
-                     escreval ("                               Seu lugar na fila est· garantido! Pressione enter para voltar ao menu.")
+                     escreval ("                    ","           Parab√©ns aluno (a) ", fila[1], " do curso de ", fila[2]," e matr√≠cula ", matricula[2], "! ")
+                     escreval ("                               Seu lugar na fila est√° garantido! Pressione enter para voltar ao menu.")
                      escreval
                      escreval
-                     escreval ("                                      Agradecemos pela preferÍncia!")
-                     quant <- quant + 1 //contador de alunos para respeitar a capacidade do veÌculo
+                     escreval ("                                      Agradecemos pela prefer√™ncia!")
+                     quant <- quant + 1 //contador de alunos para respeitar a capacidade do ve√≠culo
                   senao
-                     escreval ("                               MatrÌcula inv·lida. Estamos te redirecionando ao menu. Pressione ENTER para continuar.")
+                     escreval ("                               Matr√≠cula inv√°lida. Estamos te redirecionando ao menu. Pressione ENTER para continuar.")
                      caj <- 1
                   fimse
                fimse
@@ -101,15 +101,15 @@ Inicio
          caso 2
             caj <- 0
             limpatela
-            se escolhe=2 entao  // escolheu a opcao 2 da fila, situaÁ„o da fila, um contador que mostra a quantidade de alunos. aqui estamos adotando 5 como capacidade apenas par testar, mas poderia ser substituÌdo facilmente por 50 que È a capacidade real do intercampi
+            se escolhe=2 entao  // escolheu a opcao 2 da fila, situa√ß√£o da fila, um contador que mostra a quantidade de alunos. aqui estamos adotando 5 como capacidade apenas par testar, mas poderia ser substitu√≠do facilmente por 50 que √© a capacidade real do intercampi
                se quant=1 entao
                   escreval
                   escreval
-                  escreval ("                               A fila j· est· ocupada por ", quant, " aluno.")
+                  escreval ("                               A fila j√° est√° ocupada por ", quant, " aluno.")
                senao
                   escreval
                   escreval
-                  escreval ("                               A fila j· est· ocupada por ", quant, " alunos.")
+                  escreval ("                               A fila j√° est√° ocupada por ", quant, " alunos.")
                fimse
             fimse
             caj <- 1
@@ -151,11 +151,11 @@ Inicio
                escreval
                escreval
                escreval ("                 +--------------------------------------------------------------------+")
-               escreval ("                 |                          HOR¡RIOS DE ‘NIBUS                        |")
+               escreval ("                 |                          HOR√ÅRIOS DE √îNIBUS                        |")
                escreval ("                 |                         1 - CAMPUS RIACHUELO                       |")
-               escreval ("                 |                         2 - CAMPUS JATOB¡                          |")
+               escreval ("                 |                         2 - CAMPUS JATOB√Å                          |")
                escreval ("                 |                                                                    |")
-               escreval ("                 |                         Qual vocÍ deseja ver?                      |")
+               escreval ("                 |                         Qual voc√™ deseja ver?                      |")
                escreval ("                 +--------------------------------------------------------------------+")
                escreval
                escreva ("                               ")
@@ -180,7 +180,7 @@ Inicio
                   se menu2=2 entao
                      escreval ("                +----------------------------------------------+")
                      escreval ("                |                                              |")
-                     escreval ("                |                 CAMPUS JATOB¡                |")
+                     escreval ("                |                 CAMPUS JATOB√Å                |")
                      escreval ("                |                                              |")
                      escreval ("                |  ",jatobamanha[1]," | ", jatobamanha[2]," | ", jatobamanha[3]," | ", jatobamanha[4],"   |")
                      escreval ("                |  ",jatobatarde[1]," | ", jatobatarde[2]," | ", jatobatarde[3]," | ", jatobatarde[4],"   |")
@@ -194,7 +194,7 @@ Inicio
                   se (menu2 <> 1) e (menu2 <> 2) entao
                      escreval
                      escreval
-                     escreval ("                     Desculpe, mas essa opÁ„o È inv·lida. Pressione ENTER para retornar ao menu.")
+                     escreval ("                     Desculpe, mas essa op√ß√£o √© inv√°lida. Pressione ENTER para retornar ao menu.")
                   fimse
                fimescolha
             fimse
@@ -206,15 +206,15 @@ Inicio
             se (escolhe <> 1) e (escolhe <> 2) e (escolhe <>3) entao
                escreval
                escreval
-               escreval ("                     Desculpe, mas essa opÁ„o È inv·lida. Pressione ENTER para retornar ao menu.")
+               escreval ("                     Desculpe, mas essa op√ß√£o √© inv√°lida. Pressione ENTER para retornar ao menu.")
             fimse
             caj <- 1
             leia(systemPause)
          fimescolha
       ate quant >= 5
       caj <- 0
-      escreval ("                               A fila j· foi preenchida, aguarde o prÛximo hor·rio. Deseja retornar ao menu?")
-      escreval ("                               Digite 1 para sim e 0 para n„o.")
+      escreval ("                               A fila j√° foi preenchida, aguarde o pr√≥ximo hor√°rio. Deseja retornar ao menu?")
+      escreval ("                               Digite 1 para sim e 0 para n√£o.")
       leia (caj)
       escreval
       escreval ("                                 ___                                     ___           ___     ")
@@ -230,7 +230,7 @@ Inicio
       escreval ("                                \/__/         \/__/         \/__/       \/__/         \/__/    ")
       escreval
       escreval
-      escreval ("                                      Agradecemos pela preferÍncia!")
+      escreval ("                                      Agradecemos pela prefer√™ncia!")
       leia(systemPause)
    fimenquanto
 fimalgoritmo
