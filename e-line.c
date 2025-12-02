@@ -1,22 +1,22 @@
 /*
 ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
   
-  < DOCUMENTA«√O DO PROGRAMA >
+  < DOCUMENTA√á√ÉO DO PROGRAMA >
   
 	  NOME DO PROGRAMA ------> 	E-LINE
-	  FRAGMENTO 1 / 2 -------> 	AdministraÁ„o
+	  FRAGMENTO 1 / 2 -------> 	Administra√ß√£o
 	  OBJETIVO DO FRAGMENTO ->  Criar fila, Visualizar fila, Apagar a fila.
 	
-	  DISCIPLINA ------------> 	Algoritimos e ProgramaÁ„o I
+	  DISCIPLINA ------------> 	Algoritimos e Programa√ß√£o I
 	  DOCENTE ---------------> 	Ana Paula Freitas Vilela Boaventura
-	  GRUPO ----------------->  3 - Gerenciador de fila de Ûnibus
+	  GRUPO ----------------->  3 - Gerenciador de fila de √≥nibus
 	  INTERGRANTES ---------->  202200132, 202201161, 202200160	
 	  
 ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 
   < PRE-REQUISITOS >
   
-      1 - USO DE LA«OS DE REPETI«√O
+      1 - USO DE LA√áOS DE REPETI√á√ÉO
       2 - USO DE VETORES E MATRIZES
       3 - USO DE ESTRUTURAS CONDICIONAIS
       4 - REALIZAR TRATAMENTO DE ERROS
@@ -28,160 +28,160 @@
 
 	// BIBLIOTECAS QUE FORAM UTILIZADAS
 	  
-	# include <stdio.h>   // <stdio.h> ---> FUN«’ES B¡SICAS DA LINGUAGEM C 				
-	# include <stdlib.h>  // <stdlib.h> --> PERMITE ALGUMAS FUN«’ES DE UTILIDADE GERAL COMO O RAND () % 100					
+	# include <stdio.h>   // <stdio.h> ---> FUN√á√ïES B√ÅSICAS DA LINGUAGEM C 				
+	# include <stdlib.h>  // <stdlib.h> --> PERMITE ALGUMAS FUN√á√ïES DE UTILIDADE GERAL COMO O RAND () % 100					
 	# include <locale.h>  // <locale.h> --> PERMITE O USO DE ACENTOS, POR DEFINIR O LOCAL DO TECLADO NO BRASIL					
 	# include <iso646.h>  // <iso646.h> --> PERMITE O USO DE MACROS, POR EXEMPLO [ o "!=" pode ser escrito assim "not_eq" ]			
-	# include <conio.h>   // <conio.h> ---> PERMITE O USO DA FUN«√O getch();    				    
-	# include <ctype.h>	  // <ctype.h> ---> PERMITE O USO DA FUN«√O isdigit (); 
-	# include <time.h>    // <time.h> ----> PERMITE O USO DA FUN«√O srand ( time (NULL));
+	# include <conio.h>   // <conio.h> ---> PERMITE O USO DA FUN√á√ÉO getch();    				    
+	# include <ctype.h>	  // <ctype.h> ---> PERMITE O USO DA FUN√á√ÉO isdigit (); 
+	# include <time.h>    // <time.h> ----> PERMITE O USO DA FUN√á√ÉO srand ( time (NULL));
 	
 //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 
-	// DECLARA«√O DE VARI¡VEIS GLOBAIS REFERENTES A ESTILIZA«√O 
+	// DECLARA√á√ÉO DE VARI√ÅVEIS GLOBAIS REFERENTES A ESTILIZA√á√ÉO 
 							
-	int kaj = 0;              		  // VARI¡VEL DE CONTROLE DE LOOP 				
-	int losango = 4, linha = 22;      // VARI¡VEIS QUE PRINTAM LINHA E UM LOSANGO            
-	int setaD = 16, setaE = 17;    	  // VARI¡VEIS QUE PRINTAM SETAS PARA ESQUERDA E DIREITA 
+	int kaj = 0;              		  // VARI√ÅVEL DE CONTROLE DE LOOP 				
+	int losango = 4, linha = 22;      // VARI√ÅVEIS QUE PRINTAM LINHA E UM LOSANGO            
+	int setaD = 16, setaE = 17;    	  // VARI√ÅVEIS QUE PRINTAM SETAS PARA ESQUERDA E DIREITA 
  
 //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 
-	// DECLARA«√O DE VARI¡VEIS GLOBAIS REFERENTES AO MENU 
+	// DECLARA√á√ÉO DE VARI√ÅVEIS GLOBAIS REFERENTES AO MENU 
 	
-	char wWasTyped [50];   		      // VARI¡VEL QUE SALVA O QUE FOI DIGITADO PELO USU¡RIO           ( OBS.: what was typed )
-	char sEachChaTyped;			      // VARI¡VEL QUE ARMAZENA CADA CARACTERE DIGITADO PELO USU¡RIO   ( OBS.: stores each character typed )
-	int  acessCode = 0;               // VARI¡VEL QUE COMPARA PERMITINDO A SAÕDA DO LOOP
-	int  howMany = 3;			 	  // VARI¡VEL QUE CONTA A QUANTIDADE DE TENTATIVAS DE LOGIN
-	int  admIsValid = 0;              // VARI¡VEL DE CONTROLE PARA SAIR DO LOOP PRINCIPAL
+	char wWasTyped [50];   		      // VARI√ÅVEL QUE SALVA O QUE FOI DIGITADO PELO USU√ÅRIO           ( OBS.: what was typed )
+	char sEachChaTyped;			      // VARI√ÅVEL QUE ARMAZENA CADA CARACTERE DIGITADO PELO USU√ÅRIO   ( OBS.: stores each character typed )
+	int  acessCode = 0;               // VARI√ÅVEL QUE COMPARA PERMITINDO A SA√çDA DO LOOP
+	int  howMany = 3;			 	  // VARI√ÅVEL QUE CONTA A QUANTIDADE DE TENTATIVAS DE LOGIN
+	int  admIsValid = 0;              // VARI√ÅVEL DE CONTROLE PARA SAIR DO LOOP PRINCIPAL
 	int  return_painel = 1;           // VARIAVEL DE RETORNO
-	int  kaj_mi; 					  // VARI¡VEL DE CONTROLE DE LOOP REFERENTE A ESSA PARTE DO C”DIGO
+	int  kaj_mi; 					  // VARI√ÅVEL DE CONTROLE DE LOOP REFERENTE A ESSA PARTE DO C√ìDIGO
 	
 //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 
-	// DECLARA«√O DE VARI¡VEIS GLOBAIS REFERENTES A ADMINISTRA«√O
+	// DECLARA√á√ÉO DE VARI√ÅVEIS GLOBAIS REFERENTES A ADMINISTRA√á√ÉO
 	
-	// CONTE⁄DO DA FILA
-	int isQueueCreated = 0; 		  // VARI¡VEL QUE DIZ SE A FILA EXISTE OU N√O
+	// CONTE√öDO DA FILA
+	int isQueueCreated = 0; 		  // VARI√ÅVEL QUE DIZ SE A FILA EXISTE OU N√ÉO
 	
-		// VALIDA«√O DE OP«’ES
-		char wWhatTyp [50];   		  // VARI¡VEL QUE SALVA O QUE FOI DIGITADO PELO USU¡RIO          
-		char sCharTyped;  		  	  // VARI¡VEL QUE ARMAZENA CADA CARACTERE DIGITADO PELO USU¡RIO 
-		int  wToDo = 0; 			  // VARI¡VEL QUE DETERMINA O QUE SER¡ÅFEITO
-		int  kaj_vi;				  // VARI¡VEL DE CONTROLE DE LOOP REFERENTE A ESSA PARTE DO C”DIGO
+		// VALIDA√á√ÉO DE OP√á√ïES
+		char wWhatTyp [50];   		  // VARI√ÅVEL QUE SALVA O QUE FOI DIGITADO PELO USU√ÅRIO          
+		char sCharTyped;  		  	  // VARI√ÅVEL QUE ARMAZENA CADA CARACTERE DIGITADO PELO USU√ÅRIO 
+		int  wToDo = 0; 			  // VARI√ÅVEL QUE DETERMINA O QUE SER√Å¬ÅFEITO
+		int  kaj_vi;				  // VARI√ÅVEL DE CONTROLE DE LOOP REFERENTE A ESSA PARTE DO C√ìDIGO
 		
-		    // SIMULA«√O COM MATRIZ, CONTADOR E O RANDOMIZADOR
-			int  placesFilled [6] [2], line, column, count = 0, randomizer [12]; // DECLARA«√O DE VARI¡VEIS PARA GERAR UMA ORGANIZA«√O DE FILA COM MATRIZES
-			char namaEWa [7] = "Fulano ";   								     // VARI¡VEL USADA NA SIMULA«√O DE PREENCHIMENTO DE FILA
+		    // SIMULA√á√ÉO COM MATRIZ, CONTADOR E O RANDOMIZADOR
+			int  placesFilled [6] [2], line, column, count = 0, randomizer [12]; // DECLARA√á√ÉO DE VARI√ÅVEIS PARA GERAR UMA ORGANIZA√á√ÉO DE FILA COM MATRIZES
+			char namaEWa [7] = "Fulano ";   								     // VARI√ÅVEL USADA NA SIMULA√á√ÉO DE PREENCHIMENTO DE FILA
 
 //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 
 void main () {
 	
-// INICIALIZA«√O DO CONSOLE
-	system("cls");                           // Limpa o que j· foi escrito anteriormente 
-	setlocale(LC_ALL, "Portuguese_Brazil");  // Define o teclado / console para a regi„o do brasil  																						printf("| Login da Administra√ß√£o |");
-	system("TITLE AdministraÁ„o: E-LINE");   // Define o tÌtulo que ir· aparecer no console	
+// INICIALIZA√á√ÉO DO CONSOLE
+	system("cls");                           // Limpa o que j√° foi escrito anteriormente 
+	setlocale(LC_ALL, "Portuguese_Brazil");  // Define o teclado / console para a regi√£o do brasil  																						printf("| Login da Administra√É¬ß√É¬£o |");
+	system("TITLE Administra√ß√£o: E-LINE");   // Define o t√≠tulo que ir√° aparecer no console	
 
-// FUN«√O BEEP FUNCIONA ASSIM | Beep ( x, y); | onde x = frequÍncia do som | y = duraÁ„o do som 	
+// FUN√á√ÉO BEEP FUNCIONA ASSIM | Beep ( x, y); | onde x = frequ√™ncia do som | y = dura√ß√£o do som 	
 Beep (332, 650); 
 		  
-// PRINT ORGANIZADO DE "LOGIN DA ADMINISTRA«√O"
-	for ( kaj = 0; kaj < 120; kaj++ ) { printf("%c", linha); } printf("\n\n"); // O uso de for imprime v·rios caracteres
+// PRINT ORGANIZADO DE "LOGIN DA ADMINISTRA√á√ÉO"
+	for ( kaj = 0; kaj < 120; kaj++ ) { printf("%c", linha); } printf("\n\n"); // O uso de for imprime v√°rios caracteres
 	for ( kaj = 0; kaj < 47; kaj++ ) { printf("-"); } 						   // sem a necessidade de ter que os escrever
-		printf("| Login da AdministraÁ„o |");              					   // OBS.: O tamanho padr„o de uma janela de 
-	for ( kaj = 0; kaj < 47; kaj++ ) { printf("-"); }  printf("\n\n"); 		   // console È de 120 pixels, o que foi 
+		printf("| Login da Administra√ß√£o |");              					   // OBS.: O tamanho padr√£o de uma janela de 
+	for ( kaj = 0; kaj < 47; kaj++ ) { printf("-"); }  printf("\n\n"); 		   // console √© de 120 pixels, o que foi 
 	for ( kaj = 0; kaj < 120; kaj++ ) { printf("%c", linha); } printf("\n");   // usado de base para fazer essa parte
 	
 	printf("\n %c Seja bem-vindo! ", setaD);
-	printf("Para poder acessar o menu da administraÁ„o, insira o cÛdigo de acesso correto.\n");
+	printf("Para poder acessar o menu da administra√ß√£o, insira o c√≥digo de acesso correto.\n");
 
-	printf("\n\t\t !!! AVISO: Caso o cÛdigo seja inserido errado 3 vezes resultar· no fechamento do programa !!!\n\n");
+	printf("\n\t\t !!! AVISO: Caso o c√≥digo seja inserido errado 3 vezes resultar√° no fechamento do programa !!!\n\n");
 	for ( kaj = 0; kaj < 120; kaj++ ) { printf("%c", linha); } 
 	printf("\n");	
 
 // LOOP QUE PERMITE A ENTRADA NO MENU, OU SUA SAIDA
 do {
 	
-howMany--;  // Contador de inserÁıes, ou seja se escrever 3 vezes errado o cÛdigo o programa fecha por causa dessa vari·vel
-kaj_mi = 0; // IMPEDE O BUG DE N√O RECEBER OUTROS VALORES
+howMany--;  // Contador de inser√ß√µes, ou seja se escrever 3 vezes errado o c√≥digo o programa fecha por causa dessa vari√°vel
+kaj_mi = 0; // IMPEDE O BUG DE N√ÉO RECEBER OUTROS VALORES
 
-	  // Mostra o que o usu·rio precisa escrever
-		printf ("\n %c Insira o cÛdigo de acesso: ", losango); 
+	  // Mostra o que o usu√°rio precisa escrever
+		printf ("\n %c Insira o c√≥digo de acesso: ", losango); 
 		
-	    do { // DO EXPLICATIVO OLHE O FIM DESSE LA«O
+	    do { // DO EXPLICATIVO OLHE O FIM DESSE LA√áO
 				
-		sEachChaTyped = getch();  // Aqui È capturado tudo o que o usu·rio teclar / digitar
+		sEachChaTyped = getch();  // Aqui √© capturado tudo o que o usu√°rio teclar / digitar
 		
-	 /* sEachChaTyped È uma vari·vel do tipo caracter ou seja sÛ recebe um valor 
-	 	Com isso o uso de sEachChaTyped = getch(); funciona como um scanf("%c", &vari·vel);
+	 /* sEachChaTyped √© uma vari√°vel do tipo caracter ou seja s√≥ recebe um valor 
+	 	Com isso o uso de sEachChaTyped = getch(); funciona como um scanf("%c", &vari√°vel);
 	 	Ou seja ela valida caractere por caractere digitado exemplo:
 	 	
 	 	
-		se eu digitei: 1 X 3 C 4 5 ela valid·ra assim: | V F V F V V F F F |
+		se eu digitei: 1 X 3 C 4 5 ela valid√°ra assim: | V F V F V V F F F |
 													   | 1 X 3 C 4 5 - + ~ |
 													   
-		Resumindo ela valida sÛ valida n˙meros, e se for um n˙mero ela os printa
+		Resumindo ela valida s√≥ valida n√∫meros, e se for um n√∫mero ela os printa
 	 		
 	 */
 	  			
-		       if ( isdigit ( sEachChaTyped ) not_eq 0) { // SE FOR UM N⁄MERO -> ( isdigit ) E N√O FOR = 0 -> NA TABELA ASCII 0 EQUIVALE A BARRA DE ESPA«O
+		       if ( isdigit ( sEachChaTyped ) not_eq 0) { // SE FOR UM N√öMERO -> ( isdigit ) E N√ÉO FOR = 0 -> NA TABELA ASCII 0 EQUIVALE A BARRA DE ESPA√áO
 
 		          wWasTyped [kaj_mi] = sEachChaTyped;     // VETOR QUE GUARDA TUDO Q FOI DIGITADO PARA DPS JUNTAR E FORMAR UMA STRING
-		          kaj_mi++;              			      // ACRESCENTA NO ÕNDICE OU SEJA SE ARMAZENOU EM 1, QUANDO EXECUTAR NOVAMENTE ARMAZENAR¡ EM 2
+		          kaj_mi++;              			      // ACRESCENTA NO √çNDICE OU SEJA SE ARMAZENOU EM 1, QUANDO EXECUTAR NOVAMENTE ARMAZENAR√Å EM 2
 		          printf ("%c", sEachChaTyped);           // PRINT DO QUE FOI DIGITADO
 		          
 		       										    }  
 	       										    
 		       else if (sEachChaTyped == 8 and kaj_mi)  { // SE A TECLA BACKSPACE FOR PRESSIONADA -> 8 NA TABELA ASCII EQUIVALE A BACKSPACE E TIVER ALGO DIGITADO
 		       
-		          wWasTyped [kaj_mi] = 0; 			      // O VETOR DE CARACTERES RECEBE A TERMINA«√O DE STRING -> OU SEJA VIRA UMA STRING PARA PERMITIR QUE POSSAMOS APAGAR			
-		          kaj_mi--; 					          // DECREMENTA NO ÕNDICE OU SEJA, A CADA VEZ QUE APAGARMOS UMA CASA O ÕNDICE SOFRE UMA DIMINUI«√O
-		          printf("\b \b");				          // APAGA O QUE J¡ FOI DIGITAO QUANDO EXISTE
+		          wWasTyped [kaj_mi] = 0; 			      // O VETOR DE CARACTERES RECEBE A TERMINA√á√ÉO DE STRING -> OU SEJA VIRA UMA STRING PARA PERMITIR QUE POSSAMOS APAGAR			
+		          kaj_mi--; 					          // DECREMENTA NO √çNDICE OU SEJA, A CADA VEZ QUE APAGARMOS UMA CASA O √çNDICE SOFRE UMA DIMINUI√á√ÉO
+		          printf("\b \b");				          // APAGA O QUE J√Å FOI DIGITAO QUANDO EXISTE
 		          
 		       									        }
 	    
-	       } while (sEachChaTyped not_eq 13 ); // ESSE LOOP EXECUTAR¡ AT… QUE ENTER SEJA PRESSIONADO -> ENTER NA TABELA ASCII = 13
+	       } while (sEachChaTyped not_eq 13 ); // ESSE LOOP EXECUTAR√Å AT√â QUE ENTER SEJA PRESSIONADO -> ENTER NA TABELA ASCII = 13
 	    		      	
-	    	        wWasTyped [kaj_mi] = 0; 	 // B¡SICAMENTE JUNTA TODOS OS ÕNDICES E TRANSFORMA EM UMA STRING PARA PERMITIR A TRANSFORMA«√O DE STRING PARA INT 
-		   			acessCode = atoi(wWasTyped); // TRANSFORMA O VETOR QUE SE TORNOU EM UMA STRING EM UM INTEIRO E O ARMAZENA NA VARI¡VEL acessCode
+	    	        wWasTyped [kaj_mi] = 0; 	 // B√ÅSICAMENTE JUNTA TODOS OS √çNDICES E TRANSFORMA EM UMA STRING PARA PERMITIR A TRANSFORMA√á√ÉO DE STRING PARA INT 
+		   			acessCode = atoi(wWasTyped); // TRANSFORMA O VETOR QUE SE TORNOU EM UMA STRING EM UM INTEIRO E O ARMAZENA NA VARI√ÅVEL acessCode
 		   			
-		   			// CASO SEJA ESCRITO 3 VEZES O C”DIGO ERRADO
-		   			// O PROGRAMA IR¡ ENCERRAR
+		   			// CASO SEJA ESCRITO 3 VEZES O C√ìDIGO ERRADO
+		   			// O PROGRAMA IR√Å ENCERRAR
 		   			if ( howMany == 0 ) { admIsValid = 1; }
 		   			
-	// MENU DE ADMINISTRA«√O
+	// MENU DE ADMINISTRA√á√ÉO
 	if ( acessCode == 202200132 ) {	
 
 Beep (410, 500); // SOM
 	
-do { kaj_vi = 0; // IMPEDE O BUG DE N√O RECEBER OUTROS VALORES ACONTE«A
+do { kaj_vi = 0; // IMPEDE O BUG DE N√ÉO RECEBER OUTROS VALORES ACONTE√áA
 																								    
-system("cls"); // Limpa o que j· foi escrito anteriormente ( NECESS¡RIO PARA N√O FICAR BUGADO )
+system("cls"); // Limpa o que j√° foi escrito anteriormente ( NECESS√ÅRIO PARA N√ÉO FICAR BUGADO )
 																									  
-				// PRINT ORGANIZADO DE "PAÕNEL DE CONTROLE"
+				// PRINT ORGANIZADO DE "PA√çNEL DE CONTROLE"
 				for ( kaj = 0; kaj < 120; kaj++ ) { printf("%c", linha); } printf("\n\n");
 				for ( kaj = 0; kaj < 49; kaj++ ) { printf("-"); }
-					printf("| PaÌnel de Controle |");
+					printf("| Pa√≠nel de Controle |");
 				for ( kaj = 0; kaj < 49; kaj++ ) { printf("-"); }  printf("\n\n");
 				for ( kaj = 0; kaj < 120; kaj++ ) { printf("%c", linha); }  
 																													
-		// PRINT DE "OP«’ES"
-		printf("\n\n %c Sistema: O que vocÍ deseja fazer?\n", setaD);
+		// PRINT DE "OP√á√ïES"
+		printf("\n\n %c Sistema: O que voc√™ deseja fazer?\n", setaD);
 																	
 		printf("\n | 1 | Checar se existe uma fila criada.");					 // CASE 1 OK				
-		printf("\n | 2 | Ver as pessoas que est„o na fila atual.");				 // CASE 2 OK
+		printf("\n | 2 | Ver as pessoas que est√£o na fila atual.");				 // CASE 2 OK
 		printf("\n | 3 | Checar os lugares ocupados na fila.");			     	 // CASE 3 OK
 		printf("\n | 4 | Criar uma nova fila.");								 // CASE 4 OK
 		printf("\n | 5 | Apagar a fila atual.");								 // CASE 5 OK 
-		printf("\n | 6 | Fechar o paÌnel de controle e sair do programa.\n\n");  // CASE 6 OK
+		printf("\n | 6 | Fechar o pa√≠nel de controle e sair do programa.\n\n");  // CASE 6 OK
 		
 		for ( kaj = 0; kaj < 120; kaj++ ) { printf("%c", linha); }
 			
-	// ORDEM DE EXPLICA«√O DOS CASES 1 / 4 / 5 / 3 / 2		
+	// ORDEM DE EXPLICA√á√ÉO DOS CASES 1 / 4 / 5 / 3 / 2		
 																									   
 		printf("\n");	
 				
-		printf("\n %c Digite qual opÁ„o vocÍ deseja executar: ", setaD);
+		printf("\n %c Digite qual op√ß√£o voc√™ deseja executar: ", setaD);
 																			   																										   
 		do { // DECIDE O QUE FAZER IGUALMENTE O TRATAMENTO ANTERIOR
 		
@@ -197,30 +197,30 @@ system("cls"); // Limpa o que j· foi escrito anteriormente ( NECESS¡RIO PARA N√O
 		printf("\n");
 //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////		 	            
 		
-		switch ( wToDo ) { // wToDo È a vari·vel que ativa o switch
+		switch ( wToDo ) { // wToDo √© a vari√°vel que ativa o switch
 			
 //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////			
 		
-		case 1: // Checar se existe uma fila criada usando a vari·vel isQueueCreated
+		case 1: // Checar se existe uma fila criada usando a vari√°vel isQueueCreated
 		
-				 // Se n„o existe uma fila criada avisa que precisa criar
-				 if ( isQueueCreated not_eq 1 ) { printf("\n\t\t\t\t %c Sistema: N„o existe uma fila criada! Por favor crie uma! %c\n\n", losango, losango); Beep (620, 310);  printf(" < ! > ", losango); system("pause"); }	  
+				 // Se n√£o existe uma fila criada avisa que precisa criar
+				 if ( isQueueCreated not_eq 1 ) { printf("\n\t\t\t\t %c Sistema: N√£o existe uma fila criada! Por favor crie uma! %c\n\n", losango, losango); Beep (620, 310);  printf(" < ! > ", losango); system("pause"); }	  
 				 
-				 // Se existe sÛ confirma que a mesma existe
+				 // Se existe s√≥ confirma que a mesma existe
 				 else { printf("\n\t\t\t\t %c Sistema: Existe uma fila cadastradada! %c\n\n", losango, losango); Beep (226, 230); printf(" < ! > ", losango); system("pause"); }	 																
 		break;
 		
 //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////		
 		
-		case 2: // Ver as pessoas que est„o na fila atual nesse caso o nome e a matrÌcula por se tratar do caj
-				// essa parte j· comeÁa no case 4
+		case 2: // Ver as pessoas que est√£o na fila atual nesse caso o nome e a matr√≠cula por se tratar do caj
+				// essa parte j√° come√ßa no case 4
 				
-		srand( time (NULL)); // ALEAT”RIZA A GERA«√O DE VALORES
+		srand( time (NULL)); // ALEAT√ìRIZA A GERA√á√ÉO DE VALORES
 		
-				// Se n„o existe fila criada n„o tem como olhar-l·
-				if ( isQueueCreated not_eq 1 ) { printf("\n\t\t\t\t %c Sistema: N„o existe uma fila criada! %c\n\n", losango, losango); Beep (620, 310);  printf(" < ! > ", losango); system("pause"); }
+				// Se n√£o existe fila criada n√£o tem como olhar-l√°
+				if ( isQueueCreated not_eq 1 ) { printf("\n\t\t\t\t %c Sistema: N√£o existe uma fila criada! %c\n\n", losango, losango); Beep (620, 310);  printf(" < ! > ", losango); system("pause"); }
 				
-				// Se a fila existe ent„o: 
+				// Se a fila existe ent√£o: 
 				else { Beep (226, 230);
 					
 				system("cls"); // limpa a tela
@@ -235,24 +235,24 @@ system("cls"); // Limpa o que j· foi escrito anteriormente ( NECESS¡RIO PARA N√O
 				for ( kaj = 0; kaj < 120; kaj++ ) { printf("%c", linha); } printf("\n");
 				
 				// PRINT DA FILA
-				int stdCont = 0; // Contador para dizer o n˙mero do indivÌduo
+				int stdCont = 0; // Contador para dizer o n√∫mero do indiv√≠duo
 															
 				    // PRINT DE BASE PARA ORGANIZAR		
-					printf("\n | MATRÕCULA |          | NOME |\n"); 
+					printf("\n | MATR√çCULA |          | NOME |\n"); 
 					
-					// PRINTARA AT… CHEGAR NA VARI¡VEL COUNT QUE … UMA VARI¡VEL QUE CONTA AS CADEIRAS QUE FORAM OCUPADAS
+					// PRINTARA AT√â CHEGAR NA VARI√ÅVEL COUNT QUE √â UMA VARI√ÅVEL QUE CONTA AS CADEIRAS QUE FORAM OCUPADAS
 					for ( kaj = 0; kaj < count; kaj++)	{  
 					
-					 stdCont++; // adiciona +1 ao n˙mero dos fulanos
+					 stdCont++; // adiciona +1 ao n√∫mero dos fulanos
 		
 		// PRINTA NA SEGUINTE ORDEM: 
-		// 1∫) "RANDOMIZER" QUE … O VETOR QUE ARMAZENA AS MATRÕCULAS ALEAT”RIAS
-		// 2∫) "namaEWa" QUE … UMA STRING PREDEFINIDA COM O NOME DE "Fulano "
-		// 3∫) "stdCont" QUE … UMA INT QUE DIZ FULANO 01, FULANO 02, FULANO 03	
+		// 1¬∫) "RANDOMIZER" QUE √â O VETOR QUE ARMAZENA AS MATR√çCULAS ALEAT√ìRIAS
+		// 2¬∫) "namaEWa" QUE √â UMA STRING PREDEFINIDA COM O NOME DE "Fulano "
+		// 3¬∫) "stdCont" QUE √â UMA INT QUE DIZ FULANO 01, FULANO 02, FULANO 03	
 		printf("\n   %0.7d             %s%0.2d", randomizer [kaj], namaEWa, stdCont ); 
 					  
 														}
-// padr„o					
+// padr√£o					
 printf("\n\n < ! > ", losango); system("pause");
 											
 												}		
@@ -261,8 +261,8 @@ printf("\n\n < ! > ", losango); system("pause");
 //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////		
 		
 		case 3:  
-				// PADR√O SE N√O EXISTE UMA FILA S” AVISA
-				if ( isQueueCreated not_eq 1 ) { printf("\n\t\t\t\t %c Sistema: N„o existe uma fila criada para checar! %c\n\n", losango, losango); Beep (620, 310); printf(" < ! > ", losango); system("pause"); }
+				// PADR√ÉO SE N√ÉO EXISTE UMA FILA S√ì AVISA
+				if ( isQueueCreated not_eq 1 ) { printf("\n\t\t\t\t %c Sistema: N√£o existe uma fila criada para checar! %c\n\n", losango, losango); Beep (620, 310); printf(" < ! > ", losango); system("pause"); }
 			
 			    // SE EXISTE UMA FILA
 			    else { Beep (226, 230);
@@ -274,16 +274,16 @@ printf("\n\n < ! > ", losango); system("pause");
 				printf("                                                            ");
 				
 					// BASICAMENTE EXECUTA UM LOOP DE MATRIZ PRINTANDO OS LUGARES 
-					// SE TIVEREM SIDO PREENCHIDOS OS MESMOS SER√O 1 SEN√O 0
+					// SE TIVEREM SIDO PREENCHIDOS OS MESMOS SER√ÉO 1 SEN√ÉO 0
 					for ( line = 0; line < 6; line++ ) for ( column = 0; column < 2; column++ ) {
 						
-						printf(" %d", placesFilled [line] [column] ); // print dos lugares seguindo os 2 Ìndices
+						printf(" %d", placesFilled [line] [column] ); // print dos lugares seguindo os 2 √≠ndices
 					
 						// if statement para poder pular a linha e organizar a matriz
 						if ( column == 1 ) { printf("\n"); printf("                                                            "); }
 																								}
 			
-				// padr„o			 
+				// padr√£o			 
 				printf("\n"); printf(" < ! > ", losango); system("pause");
 									  }
 		break;
@@ -291,31 +291,31 @@ printf("\n\n < ! > ", losango); system("pause");
 //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////		
 		
 		case 4:
-				// SE A FILA EXISTIR N√O PODE CRIAR OUTRA EM CIMA
-				if ( isQueueCreated == 1 ) { printf("\n\t\t\t\t %c Sistema: J· existe uma fila! Apague a atual se deseja criar uma nova. %c\n\n", losango, losango); Beep (620, 310); printf(" < ! > ", losango); system("pause"); }
+				// SE A FILA EXISTIR N√ÉO PODE CRIAR OUTRA EM CIMA
+				if ( isQueueCreated == 1 ) { printf("\n\t\t\t\t %c Sistema: J√° existe uma fila! Apague a atual se deseja criar uma nova. %c\n\n", losango, losango); Beep (620, 310); printf(" < ! > ", losango); system("pause"); }
 	
-				// SE A FILA N√O EXISITIR AÕ SIM PODE CRIAR UMA 
+				// SE A FILA N√ÉO EXISITIR A√ç SIM PODE CRIAR UMA 
 				else { 
 
 		Beep (226, 230);			
-		count = 0; 				// contador que determina quantas vagas foram preenchidas nessa geraÁ„o randomica		
-		srand ( time (NULL)); 	// permite a aleatÛriedade na geraÁ„o
+		count = 0; 				// contador que determina quantas vagas foram preenchidas nessa gera√ß√£o randomica		
+		srand ( time (NULL)); 	// permite a aleat√≥riedade na gera√ß√£o
 			
 			
-				// LOOP B¡SICO PARA PREENCHIMENTO AUTOM¡TICO DE MATRIZ USANDO LINE E COLUMN
+				// LOOP B√ÅSICO PARA PREENCHIMENTO AUTOM√ÅTICO DE MATRIZ USANDO LINE E COLUMN
 				for ( line = 0; line < 6; line++ ) for ( column = 0; column < 2; column++ ) { 
 				
 		placesFilled [line] [column] = rand () % 2; // PREENCHE A MATRIZ DA FILA COM 0s e 1s
 							
-						// IF STATEMENT QUE ADICIONA +1 A VARI¡VEL COUNT SEGUINDO A 
-						// MATRIZ QUE FOI GERADA COM 1s e 0s, ONDE O 1 … O REQUISITO 
-						// PARA QUE A VARI¡VEL count receba +1
+						// IF STATEMENT QUE ADICIONA +1 A VARI√ÅVEL COUNT SEGUINDO A 
+						// MATRIZ QUE FOI GERADA COM 1s e 0s, ONDE O 1 √â O REQUISITO 
+						// PARA QUE A VARI√ÅVEL count receba +1
 						if ( placesFilled [line] [column] == 1 ) { count++; } 
 							
 					            															}	
-				// ZERA A VARI¡VEL / VETOR "randomizer" PARA EVITAR BUG
+				// ZERA A VARI√ÅVEL / VETOR "randomizer" PARA EVITAR BUG
 				for ( kaj = 0; kaj <= count; kaj++)	{  randomizer [kaj] = 0; }
-				// GERA AS "MATRÕCULAS" SEGUINDO MODELO DA UFJ
+				// GERA AS "MATR√çCULAS" SEGUINDO MODELO DA UFJ
 				for ( kaj = 0; kaj <= count; kaj++)	{  randomizer [kaj] = rand () % 500 + 202200000; }	
 				// DEFINE A FILA COMO CRIADA												
 				isQueueCreated = 1;
@@ -330,29 +330,29 @@ printf("\n\n < ! > ", losango); system("pause");
 		
 		case 5: // apagar fila
 																																																																									
-				if ( isQueueCreated not_eq 1 ) { printf("\n\t\t\t\t %c Sistema: N„o existe uma fila para excluir! %c\n\n", losango, losango); Beep (620, 310); printf(" < ! > ", losango); system("pause"); }
+				if ( isQueueCreated not_eq 1 ) { printf("\n\t\t\t\t %c Sistema: N√£o existe uma fila para excluir! %c\n\n", losango, losango); Beep (620, 310); printf(" < ! > ", losango); system("pause"); }
 				
 				else {
 					
-			   // DECLARA«√O DE VARI¡VEIS PARA CONTROLE DE ENTRADA REFERENTES AO CASO DA FILA EXISTIR 
+			   // DECLARA√á√ÉO DE VARI√ÅVEIS PARA CONTROLE DE ENTRADA REFERENTES AO CASO DA FILA EXISTIR 
 			   // MESMO PROCESSO UTILIZADO ANTERIORMENTE
 				
 				int  kaj_ne = 0; 	     // VAR DE CONTROLE 
 				char sTheCharTy;         // CHAR QUE RECEBE O Q O USER DIGITAR
 				char wWhatITyped [50];   // VETOR QUE ARMAZENA O CARACTERE DIGITADO
-				int  letMeGuardForU = 0; // INT QUE IR¡ SERVIR COMO VALIDADOR
+				int  letMeGuardForU = 0; // INT QUE IR√Å SERVIR COMO VALIDADOR
 					
 				Beep (226, 230);	
-					printf("\n %c Sistema: Primeiramente confirme que vocÍ realmente quer excluir a fila atual.\n", setaD);
-					printf("\n\t\t\t\t%c [ Digite 1 para SIM ] %c [ Digite 2 para N√O ] %c\n", losango, linha, losango);
+					printf("\n %c Sistema: Primeiramente confirme que voc√™ realmente quer excluir a fila atual.\n", setaD);
+					printf("\n\t\t\t\t%c [ Digite 1 para SIM ] %c [ Digite 2 para N√ÉO ] %c\n", losango, linha, losango);
 					
 			do {
 				
 kaj_ne = 0; // IMPEDE BUG
 
-				printf("\n %c Sistema: VocÍ deseja? ", setaD);
+				printf("\n %c Sistema: Voc√™ deseja? ", setaD);
 				
-return_painel = 0; // VARI¡VEL QUE PERMITE A SAIDA DO LOOP			
+return_painel = 0; // VARI√ÅVEL QUE PERMITE A SAIDA DO LOOP			
 	
 					do { // EXPLICADO ANTERIROMENTE
 		
@@ -370,11 +370,11 @@ return_painel = 0; // VARI¡VEL QUE PERMITE A SAIDA DO LOOP
 																															   
 				} while ( return_painel not_eq 1);
 						
-			// SE ESCOLHEU '1', A FILA … DEFINIDA COMO APAGADA E APARECE A MENSAGEM ESPECÕFICA A ISSO				  
+			// SE ESCOLHEU '1', A FILA √â DEFINIDA COMO APAGADA E APARECE A MENSAGEM ESPEC√çFICA A ISSO				  
 			if ( letMeGuardForU == 1 ) { isQueueCreated = 0; printf("\n\t\t\t\t\t %c Sistema: A fila foi apagada! %c\n\n\n", losango, losango); printf(" < ! > ", losango); system("pause"); }
 			
-			// SE ESCOLHEU '2', A FILA … CONTINUA ATIVA E APARECE A MENSAGEM ESPECÕFICA PARA ISSO
-			if ( letMeGuardForU == 2 ) { printf("\n\t\t\t\t\t %c Sistema: A fila n„o foi apagada! %c\n\n", losango, losango); printf(" < ! > ", losango); system("pause");}
+			// SE ESCOLHEU '2', A FILA √â CONTINUA ATIVA E APARECE A MENSAGEM ESPEC√çFICA PARA ISSO
+			if ( letMeGuardForU == 2 ) { printf("\n\t\t\t\t\t %c Sistema: A fila n√£o foi apagada! %c\n\n", losango, losango); printf(" < ! > ", losango); system("pause");}
 		
 										  }							  
 			break;
@@ -390,17 +390,17 @@ return_painel = 0; // VARI¡VEL QUE PERMITE A SAIDA DO LOOP
 										  } 
 //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////			
 	   	
-} while (  wToDo not_eq 6 ); // VAR DO PAÕNEL QUE S” SAI SE FOR IGUAL A 6
+} while (  wToDo not_eq 6 ); // VAR DO PA√çNEL QUE S√ì SAI SE FOR IGUAL A 6
 
-} // IF INICIAL QUE PERMITIU A ENTRADA NO PAÕNEL
+} // IF INICIAL QUE PERMITIU A ENTRADA NO PA√çNEL
 
 } while ( admIsValid not_eq 1 ); // VAR INICIAL DE LOOP DO MENU ABAIXO DE VOID MAIN
 
 //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 
-// FINALIZA«√O DO PROGRAMA POR QUE O USU¡RIO N√O INSERIU O C”DIGO CORRETO
+// FINALIZA√á√ÉO DO PROGRAMA POR QUE O USU√ÅRIO N√ÉO INSERIU O C√ìDIGO CORRETO
 			
-	// ANIMA«√O B¡SICA DE "LOADING SCREEN" 
+	// ANIMA√á√ÉO B√ÅSICA DE "LOADING SCREEN" 
 	system("cls");
 	
 	Beep (332, 650);
@@ -421,9 +421,9 @@ return_painel = 0; // VARI¡VEL QUE PERMITE A SAIDA DO LOOP
 		
 		Beep (480, 650);
 		 	
-		printf("\n\n\n          %c Qualquer problema comunique a equipe de desenvolvedores respons·vel pelo programa urgentemente! %c \n", losango, losango); Sleep(1200);
-	   	printf("\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n"); printf("  "); system("pause"); // Pausa forÁada no cÛdigo										  						
-	   							     system("cls");   // Limpa o que j· foi escrito anteriormente 
+		printf("\n\n\n          %c Qualquer problema comunique a equipe de desenvolvedores respons√°vel pelo programa urgentemente! %c \n", losango, losango); Sleep(1200);
+	   	printf("\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n"); printf("  "); system("pause"); // Pausa for√ßada no c√≥digo										  						
+	   							     system("cls");   // Limpa o que j√° foi escrito anteriormente 
       
 		     } // FIM DO VOID MAIN
 	 
